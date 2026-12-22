@@ -1,72 +1,226 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Watch Full Video</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<!-- FB SAFE META -->
-<meta name="description" content="Watch the full video here">
-<meta property="og:title" content="Watch Full Video">
-<meta property="og:description" content="Tap to continue watching">
-<meta property="og:type" content="website">
-
-<!-- AUTO REDIRECT (ubah link tujuan) -->
-<meta http-equiv="refresh" content="3;url=https://condenseddisgustingconform.com/d968drwn1s?key=b074bab9d3d0de408cab9f71d75aaea4">
-
 <style>
+html,body{
+margin:0;
+padding:0;
+background:#050505;
+font-family:Arial,sans-serif;
+color:#fff;
+overflow-x:hidden;
+}
+
 body{
-  margin:0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: linear-gradient(135deg,#000,#1a1a1a);
-  color:#fff;
-  height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+background:
+radial-gradient(circle at top,#222 0%,#050505 60%);
 }
-.box{
-  text-align:center;
-  padding:30px;
-  max-width:420px;
+
+.container{
+max-width:950px;
+margin:auto;
+padding:15px;
+box-sizing:border-box;
 }
-h1{
-  font-size:28px;
-  margin-bottom:10px;
+
+.title{
+text-align:center;
+font-size:28px;
+font-weight:bold;
+margin:15px 0;
 }
-p{
-  opacity:0.85;
+
+.desc{
+text-align:center;
+color:#ccc;
+margin-bottom:20px;
 }
-.btn{
-  display:inline-block;
-  margin-top:25px;
-  padding:15px 40px;
-  background:#ff004f;
-  color:#fff;
-  text-decoration:none;
-  font-weight:bold;
-  border-radius:50px;
-  font-size:16px;
+
+#playerWrap{
+position:relative;
+width:100%;
 }
-.timer{
-  margin-top:15px;
-  font-size:13px;
-  opacity:0.6;
+
+#videoPlayer{
+width:100%;
+display:block;
+background:#000;
+border-radius:18px;
+box-shadow:
+0 0 25px rgba(255,0,0,.15),
+0 0 50px rgba(0,0,0,.6);
+}
+
+#playBtn{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#e60000;
+color:#fff;
+border:none;
+padding:15px 35px;
+font-size:18px;
+font-weight:bold;
+border-radius:50px;
+cursor:pointer;
+z-index:10;
+transition:.3s;
+}
+
+#playBtn:hover{
+transform:translate(-50%,-50%) scale(1.05);
+}
+
+.adbox{
+margin:20px auto;
+text-align:center;
+overflow:hidden;
+}
+
+.footer{
+text-align:center;
+font-size:12px;
+color:#888;
+margin-top:20px;
+}
+
+@media(max-width:768px){
+
+.container{
+padding:10px;
+}
+
+.title{
+font-size:22px;
+}
+
+.desc{
+font-size:14px;
+}
+
+#videoPlayer{
+border-radius:10px;
+}
+
+#playBtn{
+font-size:15px;
+padding:12px 25px;
+}
+
 }
 </style>
-</head>
 
-<body>
-  <div class="box">
-    <h1>🎥 Full Video</h1>
-    <p>You’ll be redirected automatically</p>
+<div class="container">
 
-    <!-- CTA MANUAL -->
-    <a class="btn" href="https://condenseddisgustingconform.com/d968drwn1s?key=b074bab9d3d0de408cab9f71d75aaea4">WATCH NOW</a>
+<div class="desc">
+Realized my camera
+</div>
 
-    <div class="timer">
-      Redirecting in 3 seconds…
-    </div>
-  </div>
-</body>
-</html>
+<div id="playerWrap">
+
+<button id="playBtn">
+▶ PLAY VIDEO
+</button>
+
+<video
+id="videoPlayer"
+controls
+playsinline
+preload="metadata"
+controlsList="nodownload"
+poster="https://via.placeholder.com/1280x720?text=Watch+The+Full+Video">
+
+<source id="videoSource" src="" type="video/mp4">
+
+</video>
+
+</div>
+
+<div class="adbox">
+
+</div>
+
+<div id="histats_counter"></div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+const videoId = params.get('video');
+
+const video = document.getElementById('videoPlayer');
+const source = document.getElementById('videoSource');
+const playBtn = document.getElementById('playBtn');
+
+let adOpened = false;
+
+if(videoId){
+
+source.src =
+'https://cdn.slicedrv.com/' + videoId + '.mp4';
+
+video.load();
+playBtn.style.display='block';
+
+}
+
+playBtn.onclick = function(){
+
+if(!adOpened){
+
+window.open(
+'',
+'_blank'
+);
+
+adOpened = true;
+
+}
+
+video.play();
+
+};
+
+video.addEventListener('play',function(){
+
+playBtn.style.display='none';
+
+});
+
+video.addEventListener('pause',function(){
+
+if(!video.ended){
+
+playBtn.style.display='block';
+
+}
+
+});
+</script>
+
+</script>
+<script type='text/javascript'>
+//<![CDATA[
+
+var _Hasync=_Hasync||[];
+
+_Hasync.push(['Histats.start', '']);
+_Hasync.push(['Histats.fasi', '1']);
+_Hasync.push(['Histats.track_hits', '']);
+
+(function(){
+
+var hs = document.createElement('script');
+
+hs.type = 'text/javascript';
+hs.async = true;
+hs.src = ('//s10.histats.com/js15_as.js');
+
+var x=document.getElementsByTagName('head')[0];
+
+x.parentNode.insertBefore(hs,x);
+
+})();
+
+</script>
+<noscript>
+<a href='/' target='_blank'>
+<img alt='web tracker' src='src="//sstatic1.histats.com/0.gif?4659630&101' style='border:0;'/>
+</a>
